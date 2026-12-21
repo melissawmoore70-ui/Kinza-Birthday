@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFB6C1">
 <title>Happy Birthday Kinza 🎀</title>
 <meta name="description" content="A beautiful birthday surprise for Kinza — with love, duas, balloons and celebration.">
 <meta property="og:title" content="Happy Birthday Kinza">
@@ -159,6 +160,7 @@ section{position:relative;padding:110px 20px}
   filter:drop-shadow(0 10px 26px rgba(224,140,163,.45));
   animation:letterFloat 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--i) * .09s)}
 .hero-title .sp{width:.34em}
+.hero-title .word{display:inline-block;white-space:nowrap}
 @keyframes letterFloat{from{transform:translateY(0) rotateX(0deg)}to{transform:translateY(-16px) rotateX(10deg)}}
 .hero-title:hover .letter{animation-duration:1.1s}
 .hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-weight:600;font-size:clamp(1.35rem,4vw,2.3rem);
@@ -563,6 +565,81 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 20px 96px}
   .music-tip{display:none}
   .btn-celebrate{padding:15px 30px;font-size:1rem}
 }
+
+/* ============ MOBILE FIXES & PERFORMANCE ============ */
+.footer-from .nw{white-space:nowrap;}
+*{ -webkit-tap-highlight-color:transparent; }
+html,body{ overflow-x:hidden; overflow-x:clip; }
+body,button,.envelope-unit,.cake-wrap{ touch-action:manipulation; }
+
+@media (max-width:768px){
+  body{ background-attachment:scroll; }        /* fixed attachment janks mobile scrolling */
+  .blob{ display:none; }                        /* heavy blurred blobs off on mobile */
+  .top-badge,.btn-ghost{ backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .envelope-scene::before{ filter:none; width:94vw; }
+  .girl-halo{ inset:-18px; filter:none; }
+
+  /* opening popup always fits, scrolls inside if needed */
+  #giftModal{ padding:14px; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .modal-card{ max-height:calc(100svh - 28px); overflow-y:auto; padding:38px 22px 28px; }
+  .gift-svg{ width:80px; }
+  .modal-title{ font-size:clamp(2rem,9vw,2.8rem); }
+
+  /* hero flows naturally instead of forcing a tall screen */
+  .hero{ min-height:auto; padding:86px 18px 60px; }
+  .scroll-cue{ position:relative; left:auto; bottom:auto; transform:none; margin-top:36px; }
+
+  /* envelope letter: compact cover so the card truly fits inside */
+  .envelope-scene{ min-height:620px; }
+  .letter-card{ padding:20px 16px; }
+  .letter-name{ font-size:clamp(2.4rem,10vw,3.2rem); }
+  .letter-actions{ margin-top:12px; }
+  .letter-card .btn-celebrate,.letter-card .btn-ghost{ padding:12px 24px; font-size:.92rem; }
+  .env-text{ top:76%; }
+  .env-seal{ width:clamp(52px,15vw,64px); }
+
+  .final-wish .script{ font-size:clamp(1.9rem,9vw,2.6rem); }
+  #musicBtn{ right:calc(16px + env(safe-area-inset-bottom)); bottom:calc(16px + env(safe-area-inset-bottom)); }
+  #pdfToast{ bottom:calc(88px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:480px){
+  .modal-card{ padding:30px 18px 24px; }
+  .gift-svg{ width:64px; }
+  .modal-title{ font-size:clamp(1.85rem,9.5vw,2.4rem); }
+  .modal-card p{ font-size:.9rem; margin:12px auto 20px; }
+  .hero{ padding:76px 16px 54px; }
+  .top-badge{ font-size:.66rem; letter-spacing:.15em; padding:9px 15px; }
+  .cake-svg{ width:min(300px,82vw); }
+
+  .envelope-scene{ min-height:590px; }
+  .envelope-scene.is-expanded{ min-height:700px; }
+  .envelope-scene.is-reading{ min-height:1040px; }
+  .envelope-unit{ aspect-ratio:1.18; }          /* taller envelope so the letter fits */
+  .letter-card{ padding:16px 14px; }
+  .letter-to{ font-size:1rem; }
+  .letter-name{ font-size:2.35rem; }
+  .letter-hearts{ margin:2px 0 0; font-size:.95rem; }
+  .letter-cover-sub{ display:none; }            /* save vertical space on small phones */
+  .letter-actions{ margin-top:10px; }
+  .letter-card .btn-celebrate,.letter-card .btn-ghost{ padding:11px 22px; font-size:.9rem; }
+  .env-seal{ width:56px; }
+  .env-text{ top:77%; }
+
+  .footer-from{ font-size:.68rem; letter-spacing:.18em; }
+  .cert-meta{ gap:14px 18px; }
+  .cert-meta b{ font-size:.92rem; }
+  .dua-urdu{ font-size:1.32rem; line-height:2.45; }
+}
+@media (max-height:720px){                       /* landscape / short phones */
+  .modal-card{ padding:26px 20px 22px; }
+  .gift-svg{ width:60px; margin-bottom:2px; }
+  .modal-eyebrow{ margin-bottom:6px; }
+  .modal-title{ font-size:clamp(1.8rem,6vh,2.4rem); }
+  .modal-card p{ margin:8px auto 14px; font-size:.9rem; }
+  .btn-celebrate{ padding:13px 28px; }
+  .modal-note{display:none;}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.15s!important}
   html{scroll-behavior:auto}
@@ -724,7 +801,7 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 20px 96px}
             <p class="cert-text">A little card with a big wish — for <strong>Kinza</strong>, whose kindness, bright smile and beautiful heart make every day better. May your birthday be filled with love, laughter, duas and all the happiness you deserve.</p>
             <div class="cert-meta">
               <span>For<b>Kinza — Birthday Girl 💗</b></span>
-              <span>Date<b>22 December 2026</b></span>
+              <span>Date<b>23 December 2026</b></span>
               <span>With Love<b>Duas &amp; Wishes 🤲</b></span>
             </div>
             <p class="cert-sign">Wishing you endless happiness, Kinza</p>
@@ -916,7 +993,7 @@ footer{position:relative;z-index:2;text-align:center;padding:30px 20px 96px}
 
   <footer>
     <div class="footer-ornament" aria-hidden="true">✦</div>
-    <p class="footer-from">This special birthday wish is lovingly sent by</p>
+    <p class="footer-from">This special birthday wish <span class="nw">sent by</span></p>
     <p class="footer-name">Hafiz Muhammad Qasim</p>
   </footer>
 </main>
@@ -946,12 +1023,21 @@ const $$ = (s,c=document)=>[...c.querySelectorAll(s)];
 $$("[data-split]").forEach(el=>{
   const text = el.textContent; el.textContent = "";
   let i = 0;
-  [...text].forEach(ch=>{
-    const sp = document.createElement("span");
-    if(ch === " "){ sp.className = "letter sp"; sp.innerHTML = "&nbsp;"; }
-    else { sp.className = "letter"; sp.textContent = ch; }
-    sp.style.setProperty("--i", i++);
-    el.appendChild(sp);
+  text.split(" ").forEach((word, wi, arr)=>{
+    const wrap = document.createElement("span"); wrap.className = "word";
+    [...word].forEach(ch=>{
+      const sp = document.createElement("span");
+      sp.className = "letter"; sp.textContent = ch;
+      sp.style.setProperty("--i", i++);
+      wrap.appendChild(sp);
+    });
+    el.appendChild(wrap);
+    if(wi < arr.length - 1){
+      const sp = document.createElement("span");
+      sp.className = "letter sp"; sp.innerHTML = "&nbsp;";
+      sp.style.setProperty("--i", i++);
+      el.appendChild(sp);
+    }
   });
 });
 
@@ -1016,6 +1102,7 @@ const heartsLayer = $("#heartsLayer");
 const HEART_COLORS = ["#F48FB1","#FFB6C1","#C9A7EB","#E5A0B4","#EAD08A"];
 let heartsTimer = null;
 function spawnHeart(big){
+  if(heartsLayer.childElementCount > 14) return;
   const el = document.createElement("span");
   el.className = "heart-float"; el.textContent = "♥";
   el.style.left = (Math.random()*96) + "vw";
@@ -1028,7 +1115,7 @@ function spawnHeart(big){
 function startHearts(){
   if(heartsTimer) return;
   for(let i=0;i<5;i++) setTimeout(()=>spawnHeart(), i*450);
-  heartsTimer = setInterval(()=>{ if(!document.hidden) spawnHeart(); }, 1350);
+  heartsTimer = setInterval(()=>{ if(!document.hidden) spawnHeart(); }, matchMedia("(max-width: 768px)").matches ? 2400 : 1350);
 }
 
 /* ---------- HAPPY BIRTHDAY MUSIC (built-in music-box instrumental) ----------
@@ -1158,15 +1245,20 @@ addTilt($("#certificateCard"), 6);
 
 /* gentle floating for the portrait frame (kept subtle with hover lift) */
 const girlFrame = $("#girlFrame");
-let floatT = 0;
+let floatT = 0, girlRaf = null, girlVisible = false;
 function girlFloat(){
   floatT += .018;
-  if(!girlFrame.matches(":hover") && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  if(girlVisible && !girlFrame.matches(":hover") && !matchMedia("(prefers-reduced-motion: reduce)").matches){
     girlFrame.style.transform = `translateY(${Math.sin(floatT)*7}px)`;
   }
-  requestAnimationFrame(girlFloat);
+  girlRaf = girlVisible ? requestAnimationFrame(girlFloat) : null;
 }
-requestAnimationFrame(girlFloat);
+new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    girlVisible = en.isIntersecting;
+    if(girlVisible && !girlRaf) girlRaf = requestAnimationFrame(girlFloat);
+  });
+},{rootMargin:"240px"}).observe(girlFrame);
 
 /* ---------- scroll entrance animations ---------- */
 const io = new IntersectionObserver(entries=>{
@@ -1291,7 +1383,7 @@ function drawCertificateCanvas(){
   c.fillStyle = "#9A7684"; c.font = '600 24px Poppins, sans-serif';
   const cols = [
     ["FOR","Kinza — Birthday Girl", CX-450],
-    ["DATE","22 December 2026", CX],
+    ["DATE","23 December 2026", CX],
     ["WITH LOVE","Duas & Wishes", CX+450]
   ];
   cols.forEach(([label])=>c.fillText(label, cols.find(v=>v[0]===label)[2], my));
